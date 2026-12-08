@@ -1,0 +1,9 @@
+PASS [KCRNCRT1] k=4 w=6 (W=12) n_states=10705767 S=1073741824 R=666701863 K=10658547682 pot_m=16
+  gamma_4 >= R/S = 666701863/1073741824 = 666701863/1073741824  (truncated to 9 decimals: 0.620914495)
+  start-state classes checked: 700075 (all present: yes)
+  violations: bound=0 canon=0 step=0
+  tight states (best slack 0): 0  [exact]
+  minimum slack (best move per state, exact integer): 2  [lower bound: DOWN skipped when RIGHT slack>0; use --full-slack]
+  potential range seen: [0, 10658547682] (K=10658547682); best move RIGHT=7644264 DOWN=3061503
+  sha256 (own implementation, whole file) = 23d3e901a0046d692f95fc20ba6631bb9416c9d9802659c72cacbbcea5dcef4e  [done at 0.1s]
+  threads=8 (verification 7 + 1 sha thread) wall=3.70s

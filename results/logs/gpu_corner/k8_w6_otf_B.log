@@ -1,0 +1,7 @@
+== k=8  w=6 (W=12)  b=3 bits/letter  key bits=48  threads=8
+keys-in (fmt B): 43601746 keys, already sorted
+states=43601746  bfs_wall=0.00s (cached keys)
+gpu free=94.42 GiB total=94.97 GiB cap=12.00 GiB  need_base=0.651 GiB need_tab=2.599 GiB -> ON-THE-FLY mode
+  sweep 125  lo=0.471328553315 hi=0.471328553520 span=2.053e-10  gpu_ms/sweep=23.608 wall=3.0s
+VI converged after 125 sweeps: lo=0.471328553315 hi=0.471328553520  gpu_time/sweep=23.472 ms  vi_wall=3.00s
+SUMMARY k=8 W=12 states=43601746 fmt=B mode=otf sweeps=125 gpu_ms_per_sweep=23.472 vi_wall=3.0s total_wall=4.4s vram_MiB=665 converged=1 lo=0.471328553315 (verify skipped)

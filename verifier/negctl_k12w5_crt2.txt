@@ -1,0 +1,12 @@
+== negative controls on /dev/shm/c31/verifier/k12w5.kcert
+  original: PASS [KCRNCRT2] k=12 w=5 (W=10) n_states=908266 S=1073741824 R=409621829 K=9815919164 pot_m=144
+  original:   minimum slack (best move per state, exact integer): 4
+  min-slack state: TIGHT slot=412637 slack=4 move=R succ=692955,771463,243924,243925,243926,243926,243926,243926,243926,243926,243926,243926
+  [a1 +1 raw at min-slack state slot 412637] rejected = PASS   (FAIL [KCRNCRT2] k=12 w=5 (W=10) n_states=908266 S=1073741824 R=409621829 K=9815919164 pot_m=144)
+  [a2 -1 raw at successor slot 692955 of min-slack state] rejected = PASS   (FAIL [KCRNCRT2] k=12 w=5 (W=10) n_states=908266 S=1073741824 R=409621829 K=9815919164 pot_m=144)
+  [b header R -> R+1 (min slack 4, k=12)] rejected = PASS   (FAIL [KCRNCRT2] k=12 w=5 (W=10) n_states=908266 S=1073741824 R=409621830 K=9815919164 pot_m=144)
+  [c1 start state (0^w,1^w) deleted] rejected = PASS   (FAIL: 1 of 115975 start-state classes missing)
+  [c2 start state entry str_rank altered] rejected = PASS   (FAIL: str_ranks not strictly increasing in 1 buckets)
+  [d1 swap two adjacent str_ranks in a bucket] rejected = PASS   (FAIL: str_ranks not strictly increasing in 1 buckets)
+  [d2 swap potentials (str_rank<->potential mispairing) of min-slack state with larger state] rejected = PASS   (FAIL [KCRNCRT2] k=12 w=5 (W=10) n_states=908266 S=1073741824 R=409621829 K=9815919164 pot_m=144)
+== /dev/shm/c31/verifier/k12w5.kcert: 0 negative control(s) NOT rejected

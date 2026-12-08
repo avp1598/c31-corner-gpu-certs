@@ -1,0 +1,12 @@
+== negative controls on /dev/shm/c31/k4w6.kcert
+  original: PASS k=4 w=6 (W=12) n_states=10705767 S=1073741824 R=666701634 K=10658547679 pot_m=255
+  original:   minimum slack (best move per state, exact integer): 3
+  min-slack state: TIGHT slot=1262542 slack=3 move=R succ=5060912,523094,524118,525142
+  [a1 +1 raw at min-slack state slot 1262542] rejected = PASS   (FAIL k=4 w=6 (W=12) n_states=10705767 S=1073741824 R=666701634 K=10658547679 pot_m=255)
+  [a2 -1 raw at successor slot 5060912 of min-slack state] rejected = PASS   (FAIL k=4 w=6 (W=12) n_states=10705767 S=1073741824 R=666701634 K=10658547679 pot_m=255)
+  [b header R -> R+1 (min slack 3, k=4)] rejected = PASS   (FAIL k=4 w=6 (W=12) n_states=10705767 S=1073741824 R=666701635 K=10658547679 pot_m=255)
+  [c1 start state (0^w,1^w) deleted] rejected = PASS   (FAIL: 1 of 700075 start-state classes missing)
+  [c2 start state entry str_rank altered] rejected = PASS   (FAIL: str_ranks not strictly increasing in 1 buckets)
+  [d1 swap two adjacent str_ranks in a bucket] rejected = PASS   (FAIL: str_ranks not strictly increasing in 1 buckets)
+  [d2 swap potentials (str_rank<->potential mispairing) of min-slack state with larger state] rejected = PASS   (FAIL k=4 w=6 (W=12) n_states=10705767 S=1073741824 R=666701634 K=10658547679 pot_m=255)
+== /dev/shm/c31/k4w6.kcert: 0 negative control(s) NOT rejected

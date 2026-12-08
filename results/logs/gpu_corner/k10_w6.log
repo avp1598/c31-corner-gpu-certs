@@ -1,0 +1,48 @@
+== k=10  w=6 (W=12)  b=4 bits/letter  key bits=60  threads=8
+  bfs level 1: new 2640200 total 4750382
+  bfs level 2: new 7194096 total 11944478
+  bfs level 3: new 7765485 total 19709963
+  bfs level 4: new 8009752 total 27719715
+  bfs level 5: new 7443050 total 35162765
+  bfs level 6: new 5435478 total 40598243
+  bfs level 7: new 1280163 total 41878406
+  bfs level 8: new 680825 total 42559231
+  bfs level 9: new 447843 total 43007074
+  bfs level 10: new 308985 total 43316059
+  bfs level 11: new 167912 total 43483971
+  bfs level 12: new 102551 total 43586522
+  bfs level 13: new 65439 total 43651961
+  bfs level 14: new 33919 total 43685880
+  bfs level 15: new 21603 total 43707483
+  bfs level 16: new 13645 total 43721128
+  bfs level 17: new 8830 total 43729958
+  bfs level 18: new 5715 total 43735673
+  bfs level 19: new 3999 total 43739672
+  bfs level 20: new 2630 total 43742302
+  bfs level 21: new 1791 total 43744093
+  bfs level 22: new 1303 total 43745396
+  bfs level 23: new 942 total 43746338
+  bfs level 24: new 637 total 43746975
+  bfs level 25: new 458 total 43747433
+  bfs level 26: new 390 total 43747823
+  bfs level 27: new 298 total 43748121
+  bfs level 28: new 248 total 43748369
+  bfs level 29: new 183 total 43748552
+  bfs level 30: new 140 total 43748692
+  bfs level 31: new 108 total 43748800
+  bfs level 32: new 83 total 43748883
+  bfs level 33: new 60 total 43748943
+  bfs level 34: new 40 total 43748983
+  bfs level 35: new 19 total 43749002
+  bfs level 36: new 8 total 43749010
+  bfs level 37: new 3 total 43749013
+  bfs level 38: new 2 total 43749015
+  bfs level 39: new 1 total 43749016
+  bfs level 40: new 0 total 43749016
+states=43749016  bfs_wall=48.82s
+gpu free=94.42 GiB total=94.97 GiB cap=12.00 GiB  need_base=0.653 GiB need_tab=3.260 GiB -> TABLE mode
+table built in 0.029s, missing successors=0
+  sweep 125  lo=0.427261430307 hi=0.427261430454 span=1.468e-10  gpu_ms/sweep=3.815 wall=0.5s
+VI converged after 125 sweeps: lo=0.427261430307 hi=0.427261430454  gpu_time/sweep=3.734 ms  vi_wall=0.47s
+CERT k=10 W=12 states=43749016 S=2^30 R=458768466 K=11746879721  R/S=0.427261428908  trunc9=0.427261428  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=98.4s
+SUMMARY k=10 W=12 states=43749016 mode=table sweeps=125 gpu_ms_per_sweep=3.734 vi_wall=0.5s bfs_wall=48.8s total_wall=149.5s vram_MiB=4006 converged=1 lo=0.427261430307

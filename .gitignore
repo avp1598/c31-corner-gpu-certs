@@ -1,0 +1,11 @@
+target/
+target_v4/
+bin/
+.lake/
+*.kcert
+*.idx
+*.ckpt
+*.bin
+gpu_corner/gpu_corner
+corner_kary_gen/logs/
+corner_kary_bridge/logs/

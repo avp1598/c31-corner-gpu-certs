@@ -1,0 +1,138 @@
+--- a/scripts/corner_automaton/checker/corner_kary_checker.cpp
++++ b/scripts/corner_automaton/checker/corner_kary_checker.cpp
+@@ -24,6 +24,7 @@
+ using namespace std;
+ 
+ static constexpr uint64_t CERT_MAGIC = 0x4b43524e43525431ULL; // "KCRNCRT1"
++static constexpr uint64_t CERT2_MAGIC = 0x4b43524e43525432ULL; // "KCRNCRT2" (u64 str_rank)
+ 
+ struct ArmInfo {
+     uint16_t dv, dh;
+@@ -88,27 +89,27 @@
+         return {nd, (uint32_t)(Rp - Tp)};
+     }
+ 
+-    inline uint32_t canon_str_rank(const uint8_t *x, const uint8_t *y, uint32_t lx, uint32_t ly) const {
+-        int mp[4] = {-1, -1, -1, -1};
++    inline uint64_t canon_str_rank(const uint8_t *x, const uint8_t *y, uint32_t lx, uint32_t ly) const {
++        int mp[16] = {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1};
+         int nxt = 0;
+-        uint32_t val = 0;
++        uint64_t val = 0;
+         bool first = true;
+         for (uint32_t i = lx; i < w; i++) {
+             int m = mp[x[i]];
+             if (m < 0) m = mp[x[i]] = nxt++;
+             if (first) first = false;
+-            else val = val * k + (uint32_t)m;
++            else val = val * k + (uint64_t)m;
+         }
+         for (uint32_t j = ly; j < w; j++) {
+             int m = mp[y[j]];
+             if (m < 0) m = mp[y[j]] = nxt++;
+             if (first) first = false;
+-            else val = val * k + (uint32_t)m;
++            else val = val * k + (uint64_t)m;
+         }
+         return val;
+     }
+ 
+-    inline pair<uint32_t, uint32_t> pack_canon(const uint8_t *x, const uint8_t *y, uint32_t dv, uint32_t dh) const {
++    inline pair<uint32_t, uint64_t> pack_canon(const uint8_t *x, const uint8_t *y, uint32_t dv, uint32_t dh) const {
+         uint8_t sv = pop[dv], sh = pop[dh];
+         if (sv < sh) {
+             uint32_t ar = arm_rank_tbl[((size_t)dv << w) | dh];
+@@ -118,22 +119,22 @@
+             return {ar, canon_str_rank(y, x, lead1s[dh], lead1s[dv])};
+         } else {
+             uint32_t arA = arm_rank_tbl[((size_t)dv << w) | dh];
+-            uint32_t srA = canon_str_rank(x, y, lead1s[dv], lead1s[dh]);
+-            uint64_t kA = ((uint64_t)arA << 32) | srA;
++            uint64_t srA = canon_str_rank(x, y, lead1s[dv], lead1s[dh]);
++            uint64_t kA = ((uint64_t)arA << 48) | srA;
+ 
+             uint32_t arB = arm_rank_tbl[((size_t)dh << w) | dv];
+-            uint32_t srB = canon_str_rank(y, x, lead1s[dh], lead1s[dv]);
+-            uint64_t kB = ((uint64_t)arB << 32) | srB;
++            uint64_t srB = canon_str_rank(y, x, lead1s[dh], lead1s[dv]);
++            uint64_t kB = ((uint64_t)arB << 48) | srB;
+ 
+             return kA <= kB ? make_pair(arA, srA) : make_pair(arB, srB);
+         }
+     }
+ 
+-    inline void unpack_str(uint32_t sr, uint32_t lx, uint32_t ly, uint8_t *x, uint8_t *y) const {
++    inline void unpack_str(uint64_t sr, uint32_t lx, uint32_t ly, uint8_t *x, uint8_t *y) const {
+         for (uint32_t i = 0; i < w; i++) { x[i] = 0; y[i] = 0; }
+         uint32_t m = (w - lx) + (w - ly);
+         if (m <= 1) return;
+-        uint32_t rem = sr;
++        uint64_t rem = sr;
+         uint32_t left = m - 1;
+         for (int j = (int)w - 1; j >= (int)ly && left > 0; j--) {
+             y[j] = (uint8_t)(rem % k);
+@@ -214,7 +215,7 @@
+     };
+     need(64);
+     uint64_t magic = read_u64(base + pos); pos += 8;
+-    if (magic != CERT_MAGIC) { fprintf(stderr, "FAIL: bad magic\n"); return 1; }
++    if (magic != CERT_MAGIC && magic != CERT2_MAGIC) { fprintf(stderr, "FAIL: bad magic\n"); return 1; }
+     uint32_t k = read_u32(base + pos); pos += 4;
+     uint32_t w = read_u32(base + pos); pos += 4;
+     uint32_t vbits = read_u32(base + pos); pos += 4;
+@@ -225,8 +226,9 @@
+     int64_t K_bound = read_i64(base + pos); pos += 8;
+     int64_t pot_m = read_i64(base + pos); pos += 8;
+ 
+-    bool w_ok = (w >= 1) && ((k == 2 && w <= 12) || (k == 3 && w <= 10) || (k == 4 && w <= 8));
+-    if (k < 2 || k > 4 || !w_ok || vbits < 16 || vbits > 32 || n_states == 0 || S <= 0 || R < 0 || K_bound < 0) {
++    bool w_ok = (w >= 1) && w <= 12;
++    if (w_ok && k >= 2 && k <= 16) { double lim = 1; for (uint32_t i = 0; i + 1 < 2 * w; i++) lim *= k; if (lim > 281474976710656.0 || (lim > 4294967296.0 && magic != CERT2_MAGIC)) w_ok = false; }
++    if (k < 2 || k > 16 || !w_ok || vbits < 16 || vbits > 32 || n_states == 0 || S <= 0 || R < 0 || K_bound < 0) {
+         fprintf(stderr, "FAIL: invalid header parameters\n");
+         return 1;
+     }
+@@ -249,14 +251,15 @@
+         fprintf(stderr, "FAIL: bad bucket_off endpoints\n");
+         return 1;
+     }
+-    if (n_states > (uint64_t)((fsize - pos) / 4)) {
++    const size_t srw = (magic == CERT2_MAGIC) ? 8 : 4;
++    if (n_states > (uint64_t)((fsize - pos) / srw)) {
+         fprintf(stderr, "FAIL: n_states overflows file size\n");
+         return 1;
+     }
+-    need((size_t)n_states * 4);
++    need((size_t)n_states * srw);
+     const uint8_t *str_ranks_bytes = base + pos;
+-    auto str_rank_at = [&](uint64_t idx) -> uint32_t { return read_u32(str_ranks_bytes + (size_t)idx * 4); };
+-    pos += (size_t)n_states * 4;
++    auto str_rank_at = [&](uint64_t idx) -> uint64_t { return srw == 8 ? read_u64(str_ranks_bytes + (size_t)idx * 8) : (uint64_t)read_u32(str_ranks_bytes + (size_t)idx * 4); };
++    pos += (size_t)n_states * srw;
+     size_t val_bytes = (size_t)(((unsigned __int128)n_states * vbits + 7) / 8);
+     need(val_bytes);
+     const uint8_t *vals_packed = base + pos;
+@@ -268,12 +271,12 @@
+ 
+     uint64_t vmask = (vbits == 32) ? 0xFFFFFFFFULL : ((1ULL << vbits) - 1ULL);
+ 
+-    auto find_state = [&](uint32_t ar, uint32_t sr) -> int64_t {
++    auto find_state = [&](uint32_t ar, uint64_t sr) -> int64_t {
+         if (ar >= m_arms) return -1;
+         uint64_t lo = bucket_off_at(ar), hi = bucket_off_at(ar + 1);
+         while (lo < hi) {
+             uint64_t mid = lo + ((hi - lo) >> 1);
+-            uint32_t v = str_rank_at(mid);
++            uint64_t v = str_rank_at(mid);
+             if (v == sr) return (int64_t)mid;
+             if (v < sr) lo = mid + 1;
+             else hi = mid;
+@@ -345,7 +348,7 @@
+         uint8_t x[12], y[12], nx[12], ny[12];
+ 
+         for (uint64_t slot = a; slot < b; slot++) {
+-            uint32_t sr = str_rank_at(slot);
++            uint64_t sr = str_rank_at(slot);
+             g.unpack_str(sr, info.lx, info.ly, x, y);
+             // Verify strict canonicality
+             auto [car, csr] = g.pack_canon(x, y, dv, dh);

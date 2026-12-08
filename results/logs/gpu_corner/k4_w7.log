@@ -1,0 +1,60 @@
+== k=4  w=7 (W=14)  b=2 bits/letter  key bits=42  threads=16
+  bfs level 1: new 9651839 total 15249706
+  bfs level 2: new 23411858 total 38661564
+  bfs level 3: new 29709938 total 68371502
+  bfs level 4: new 35592691 total 103964193
+  bfs level 5: new 37653037 total 141617230
+  bfs level 6: new 37064339 total 178681569
+  bfs level 7: new 30366813 total 209048382
+  bfs level 8: new 16061999 total 225110381
+  bfs level 9: new 10824650 total 235935031
+  bfs level 10: new 7798279 total 243733310
+  bfs level 11: new 5987129 total 249720439
+  bfs level 12: new 3769255 total 253489694
+  bfs level 13: new 2567131 total 256056825
+  bfs level 14: new 1622908 total 257679733
+  bfs level 15: new 1011450 total 258691183
+  bfs level 16: new 624074 total 259315257
+  bfs level 17: new 394027 total 259709284
+  bfs level 18: new 248681 total 259957965
+  bfs level 19: new 151912 total 260109877
+  bfs level 20: new 100173 total 260210050
+  bfs level 21: new 66493 total 260276543
+  bfs level 22: new 46170 total 260322713
+  bfs level 23: new 31796 total 260354509
+  bfs level 24: new 22768 total 260377277
+  bfs level 25: new 15737 total 260393014
+  bfs level 26: new 10888 total 260403902
+  bfs level 27: new 7593 total 260411495
+  bfs level 28: new 5544 total 260417039
+  bfs level 29: new 4104 total 260421143
+  bfs level 30: new 2974 total 260424117
+  bfs level 31: new 2140 total 260426257
+  bfs level 32: new 1691 total 260427948
+  bfs level 33: new 1480 total 260429428
+  bfs level 34: new 1337 total 260430765
+  bfs level 35: new 1171 total 260431936
+  bfs level 36: new 996 total 260432932
+  bfs level 37: new 822 total 260433754
+  bfs level 38: new 697 total 260434451
+  bfs level 39: new 573 total 260435024
+  bfs level 40: new 447 total 260435471
+  bfs level 41: new 363 total 260435834
+  bfs level 42: new 298 total 260436132
+  bfs level 43: new 189 total 260436321
+  bfs level 44: new 116 total 260436437
+  bfs level 45: new 62 total 260436499
+  bfs level 46: new 31 total 260436530
+  bfs level 47: new 19 total 260436549
+  bfs level 48: new 8 total 260436557
+  bfs level 49: new 5 total 260436562
+  bfs level 50: new 5 total 260436567
+  bfs level 51: new 3 total 260436570
+  bfs level 52: new 3 total 260436573
+  bfs level 53: new 0 total 260436573
+states=260436573  bfs_wall=224.67s
+gpu free=8.60 GiB total=94.97 GiB cap=4.00 GiB  need_base=3.882 GiB need_tab=7.762 GiB -> ON-THE-FLY mode
+  sweep 175  lo=0.625620314068 hi=0.625620314241 span=1.727e-10  gpu_ms/sweep=137.775 wall=22.5s
+VI converged after 175 sweeps: lo=0.625620314068 hi=0.625620314241  gpu_time/sweep=127.436 ms  vi_wall=22.48s
+CERT k=4 W=14 states=260436573 S=2^30 R=671754696 K=12610235779  R/S=0.625620312989  trunc9=0.625620312  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=164.6s
+SUMMARY k=4 W=14 states=260436573 mode=otf sweeps=175 gpu_ms_per_sweep=127.436 vi_wall=22.5s bfs_wall=224.7s total_wall=422.5s vram_MiB=3974 converged=1 lo=0.625620314068

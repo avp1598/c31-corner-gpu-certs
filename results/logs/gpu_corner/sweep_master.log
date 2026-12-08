@@ -1,0 +1,48 @@
+== 2026-12-08T10:38:21Z k=2 w=3 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=2 W=6 states=196 S=2^30 R=820665471 K=4449945660  R/S=0.764304279350  trunc9=0.764304279  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:38:22Z k=2 w=4 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=2 W=8 states=1573 S=2^30 R=834015932 K=5999249977  R/S=0.776737865061  trunc9=0.776737865  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.0s
+== 2026-12-08T10:38:24Z k=2 w=5 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=2 W=10 states=12456 S=2^30 R=841572313 K=7580526357  R/S=0.783775293268  trunc9=0.783775293  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.0s
+== 2026-12-08T10:38:25Z k=2 w=6 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=2 W=12 states=96819 S=2^30 R=846555091 K=9183623250  R/S=0.788415866904  trunc9=0.788415866  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:38:26Z k=2 w=7 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=2 W=14 states=738853 S=2^30 R=850148459 K=10801375948  R/S=0.791762451641  trunc9=0.791762451  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.2
+== 2026-12-08T10:38:29Z k=3 w=4 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=3 W=8 states=8540 S=2^30 R=724226557 K=6516413785  R/S=0.674488541670  trunc9=0.674488541  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:38:32Z k=3 w=5 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=3 W=10 states=130350 S=2^30 R=733211052 K=8292670702  R/S=0.682856004685  trunc9=0.682856004  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:38:35Z k=3 w=6 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=3 W=12 states=1951219 S=2^30 R=739220536 K=10110551970  R/S=0.688452772796  trunc9=0.688452772  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=1.
+== 2026-12-08T10:38:41Z k=3 w=7 GPU: 4 MiB, 97887 MiB
+exit=0 CERT k=3 W=14 states=28694563 S=2^30 R=743564553 K=11960315643  R/S=0.692498453893  trunc9=0.692498453  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=1
+== 2026-12-08T10:39:31Z k=4 w=4 GPU: 3410 MiB, 97887 MiB
+exit=0 CERT k=4 W=8 states=17713 S=2^30 R=648876955 K=6868161877  R/S=0.604313756339  trunc9=0.604313756  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.0s
+== 2026-12-08T10:39:32Z k=4 w=5 GPU: 27320 MiB, 97887 MiB
+exit=0 CERT k=4 W=10 states=435473 S=2^30 R=659611446 K=8741675413  R/S=0.614311030135  trunc9=0.614311030  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:39:33Z k=4 w=6 GPU: 43732 MiB, 97887 MiB
+exit=0 CERT k=4 W=12 states=10705767 S=2^30 R=666701888 K=10658547683  R/S=0.620914518833  trunc9=0.620914518  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=7
+== 2026-12-08T10:40:00Z k=5 w=4 GPU: 46946 MiB, 97887 MiB
+exit=0 CERT k=5 W=8 states=22386 S=2^30 R=592780445 K=7105325295  R/S=0.552069810219  trunc9=0.552069810  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:40:01Z k=5 w=5 GPU: 46946 MiB, 97887 MiB
+exit=0 CERT k=5 W=10 states=737034 S=2^30 R=604870932 K=9035323159  R/S=0.563329953700  trunc9=0.563329953  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.4s
+== 2026-12-08T10:40:03Z k=5 w=6 GPU: 46946 MiB, 97887 MiB
+exit=0 CERT k=5 W=12 states=25824979 S=2^30 R=612791002 K=11005433347  R/S=0.570706093684  trunc9=0.570706093  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=2
+== 2026-12-08T10:41:05Z k=6 w=4 GPU: 47610 MiB, 97887 MiB
+exit=0 CERT k=6 W=8 states=23432 S=2^30 R=548277209 K=7277932170  R/S=0.510622941889  trunc9=0.510622941  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.0s
+== 2026-12-08T10:41:05Z k=6 w=5 GPU: 47610 MiB, 97887 MiB
+exit=0 CERT k=6 W=10 states=873449 S=2^30 R=561627978 K=9241676508  R/S=0.523056814447  trunc9=0.523056814  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.6s
+== 2026-12-08T10:41:08Z k=6 w=6 GPU: 47610 MiB, 97887 MiB
+exit=0 CERT k=6 W=12 states=37709109 S=2^30 R=570278323 K=11243957674  R/S=0.531113076024  trunc9=0.531113076  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=3
+== 2026-12-08T10:42:34Z k=7 w=4 GPU: 87616 MiB, 97887 MiB
+exit=0 CERT k=7 W=8 states=23536 S=2^30 R=511605736 K=7409127241  R/S=0.476469971240  trunc9=0.476469971  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:42:36Z k=7 w=5 GPU: 87644 MiB, 97887 MiB
+exit=0 CERT k=7 W=10 states=904420 S=2^30 R=526123567 K=9395606422  R/S=0.489990754984  trunc9=0.489990754  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=1.5s
+== 2026-12-08T10:42:41Z k=7 w=6 GPU: 87682 MiB, 97887 MiB
+exit=0 CERT k=7 W=12 states=42523798 S=2^30 R=535437039 K=11418683901  R/S=0.498664601706  trunc9=0.498664601  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=3
+== 2026-12-08T10:44:10Z k=8 w=4 GPU: 87826 MiB, 97887 MiB
+exit=0 CERT k=8 W=8 states=23540 S=2^30 R=480527951 K=7512531597  R/S=0.447526528500  trunc9=0.447526528  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+== 2026-12-08T10:44:11Z k=8 w=5 GPU: 87826 MiB, 97887 MiB
+exit=0 CERT k=8 W=10 states=908051 S=2^30 R=496161180 K=9515511608  R/S=0.462086107582  trunc9=0.462086107  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.7s
+== 2026-12-08T10:44:13Z k=8 w=6 GPU: 87826 MiB, 97887 MiB
+exit=0 CERT k=8 W=12 states=43601746 S=2^30 R=506085179 K=11552810646  R/S=0.471328551881  trunc9=0.471328551  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=5

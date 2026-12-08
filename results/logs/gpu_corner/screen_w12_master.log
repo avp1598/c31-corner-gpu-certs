@@ -1,0 +1,25 @@
+== k=9 14:23:58 2 MiB avail=275GiB
+states=43739146  bfs_wall=45.93s
+gpu free=94.42 GiB total=94.97 GiB cap=12.00 GiB  need_base=0.653 GiB need_tab=2.933 GiB -> TABLE mode
+CERT k=9 W=12 states=43739146 S=2^30 R=480838389 K=11659539798  R/S=0.447815646417  trunc9=0.447815646  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=82.9s
+SUMMARY k=9 W=12 states=43739146 mode=table sweeps=125 gpu_ms_per_sweep=3.477 vi_wall=0.4s bfs_wall=45.9s total_wall=131.0s vram_MiB=3671 converged=1 lo=0.447815647578
+== k=10 14:26:10 2 MiB avail=274GiB
+states=43749016  bfs_wall=48.82s
+gpu free=94.42 GiB total=94.97 GiB cap=12.00 GiB  need_base=0.653 GiB need_tab=3.260 GiB -> TABLE mode
+CERT k=10 W=12 states=43749016 S=2^30 R=458768466 K=11746879721  R/S=0.427261428908  trunc9=0.427261428  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=98.4s
+SUMMARY k=10 W=12 states=43749016 mode=table sweeps=125 gpu_ms_per_sweep=3.734 vi_wall=0.5s bfs_wall=48.8s total_wall=149.5s vram_MiB=4006 converged=1 lo=0.427261430307
+== k=11 14:28:40 2 MiB avail=274GiB
+states=43749388  bfs_wall=49.90s
+gpu free=94.42 GiB total=94.97 GiB cap=12.00 GiB  need_base=0.653 GiB need_tab=3.586 GiB -> TABLE mode
+CERT k=11 W=12 states=43749388 S=2^30 R=439222598 K=11819954906  R/S=0.409057920799  trunc9=0.409057920  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=94.0s
+SUMMARY k=11 W=12 states=43749388 mode=table sweeps=125 gpu_ms_per_sweep=4.046 vi_wall=0.5s bfs_wall=49.9s total_wall=146.2s vram_MiB=4340 converged=1 lo=0.409057921638
+== k=12 14:31:08 2 MiB avail=276GiB
+states=43749394  bfs_wall=53.74s
+gpu free=94.42 GiB total=94.97 GiB cap=12.00 GiB  need_base=0.653 GiB need_tab=3.912 GiB -> TABLE mode
+CERT k=12 W=12 states=43749394 S=2^30 R=421724371 K=11882202966  R/S=0.392761426978  trunc9=0.392761426  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=105.7s
+SUMMARY k=12 W=12 states=43749394 mode=table sweeps=125 gpu_ms_per_sweep=3.594 vi_wall=0.5s bfs_wall=53.7s total_wall=161.9s vram_MiB=4673 converged=1 lo=0.392761428497
+== k=13 14:33:50 2 MiB avail=278GiB
+states=43749394  bfs_wall=53.40s
+gpu free=94.42 GiB total=94.97 GiB cap=12.00 GiB  need_base=0.653 GiB need_tab=4.237 GiB -> TABLE mode
+CERT k=13 W=12 states=43749394 S=2^30 R=405915717 K=11936028058  R/S=0.378038470633  trunc9=0.378038470  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=130.6s
+SUMMARY k=13 W=12 states=43749394 mode=table sweeps=125 gpu_ms_per_sweep=4.392 vi_wall=0.5s bfs_wall=53.4s total_wall=186.4s vram_MiB=5007 converged=1 lo=0.378038471328

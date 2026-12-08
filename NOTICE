@@ -1,0 +1,46 @@
+c31-corner-gpu-certs
+Copyright 2026 the authors of this repository. Licensed under the Apache License, Version 2.0.
+
+This work builds directly on the balanced corner-automaton method and code of
+Zachary Frazier:
+
+  Paper:  hexagon:2612.00653v1
+  Code:   https://github.com/zfrzr/chvatal-sankoff
+          tag corner-automata-2026, commit a5133e6
+          (Apache License 2.0, Copyright 2026 Zachary Frazier)
+
+Derivation, component by component:
+
+  corner_kary_gen/src/main.rs
+      Derived from Frazier's scripts/corner_automaton/corner-kary/src/main.rs
+      (k-ary solver and KCRNCRT1 certificate writer). Modified to support k up to 16,
+      a precomputed successor table, a u64-rank certificate format (KCRNCRT2), and
+      other changes.
+
+  corner_kary_csr/src/main.rs
+      Derived from the same Frazier solver (low-memory variant). Adds an optional
+      precomputed successor table (SUCC=1), checkpointing and damping options.
+      The header of the file records the modification.
+
+  corner_kary_bridge/src/main.rs
+      Derived from the same Frazier solver; adds a key dump for the GPU solver and
+      an INIT_U warm start from GPU potentials.
+
+  corner_kary_gen/checker/*
+      corner_kary_checker_k16.patch and corner_kary_checker_k16_crt2.patch are patches
+      against Frazier's scripts/corner_automaton/checker/corner_kary_checker.cpp
+      (alphabet size up to 16; KCRNCRT2 with u64 ranks). corner_kary_checker_gen.cpp is
+      the result of applying the crt2 patch. It is a derivative work of his checker.
+
+  Certificate formats KCRNCRT1 and KCRNCRT2
+      KCRNCRT1 is Frazier's format, used unchanged. KCRNCRT2 extends it (u64 instead
+      of u32 string ranks, new magic) for cases where k^(2w-1) exceeds 2^32.
+      See corner_kary_gen/FORMAT.md.
+
+  gpu_corner/, verifier/
+      Written for this repository. They implement the same automaton and certificate
+      inequality independently; they are not ports of Frazier's code (the verifier
+      is deliberately independent of it).
+
+Frazier's unmodified source is not redistributed here; fetch it from the repository
+above. His license (Apache-2.0) is identical to the LICENSE file in this repository.

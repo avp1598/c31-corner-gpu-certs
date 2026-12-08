@@ -1,0 +1,23 @@
+--- a/scripts/corner_automaton/checker/corner_kary_checker.cpp
++++ b/scripts/corner_automaton/checker/corner_kary_checker.cpp
+@@ -89,7 +89,7 @@
+     }
+ 
+     inline uint32_t canon_str_rank(const uint8_t *x, const uint8_t *y, uint32_t lx, uint32_t ly) const {
+-        int mp[4] = {-1, -1, -1, -1};
++        int mp[16] = {-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1};
+         int nxt = 0;
+         uint32_t val = 0;
+         bool first = true;
+@@ -225,8 +225,9 @@
+     int64_t K_bound = read_i64(base + pos); pos += 8;
+     int64_t pot_m = read_i64(base + pos); pos += 8;
+ 
+-    bool w_ok = (w >= 1) && ((k == 2 && w <= 12) || (k == 3 && w <= 10) || (k == 4 && w <= 8));
+-    if (k < 2 || k > 4 || !w_ok || vbits < 16 || vbits > 32 || n_states == 0 || S <= 0 || R < 0 || K_bound < 0) {
++    bool w_ok = (w >= 1) && w <= 12;
++    if (w_ok && k >= 2 && k <= 16) { double lim = 1; for (uint32_t i = 0; i + 1 < 2 * w; i++) lim *= k; if (lim > 4294967296.0) w_ok = false; }
++    if (k < 2 || k > 16 || !w_ok || vbits < 16 || vbits > 32 || n_states == 0 || S <= 0 || R < 0 || K_bound < 0) {
+         fprintf(stderr, "FAIL: invalid header parameters\n");
+         return 1;
+     }

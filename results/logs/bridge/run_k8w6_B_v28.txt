@@ -1,0 +1,9 @@
+avail RAM GiB: 277  VRAM used: 2 MiB
+[1/4] BFS index + DUMP_DKEYS
+key format B
+[2/4] GPU VI
+[3/4] Rust INIT_U + phase2 + repair + cert (SUCC=1, VBITS=28)
+[4/4] checker + verifier
+RESULT k=8 W=12 CERTIFIED k=8 w=6 (W=12) states=43601746 S=2^30 R=506085166 K=11552810659 rate=0.471328539  checker_rc=0 verifier_rc=0 sha256=e7beacb81cb28b39deade0ce9d5f7bbb7a021d4854b367c4a842d1665e13bb11 rust_rss=3.13 GB wall=211s cert=/dev/shm/c31/bridge/k8w6/cert.kcert
+  checker: PASS k=8 w=6 (W=12) states=43601746 S=1073741824 R=506085166 K=11552810659 gamma_8 >= 0.471328539 (59.24s) 
+  verifier:   potential range seen: [0, 11552810659] (K=11552810659); best move RIGHT=31589401 DOWN=12012345   sha256 (own implementation, whole file) = e7beacb81cb28b39deade0ce9d5f7bbb7a021d4854b367c4a842d1665e13bb11  [done at 1.0s]   threads=8 (verification 7 + 1 sha thread) wall=25.87s 

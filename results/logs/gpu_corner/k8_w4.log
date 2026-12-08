@@ -1,0 +1,31 @@
+== k=8  w=4 (W=8)  b=3 bits/letter  key bits=32  threads=16
+  bfs level 1: new 2397 total 4549
+  bfs level 2: new 6583 total 11132
+  bfs level 3: new 6225 total 17357
+  bfs level 4: new 4545 total 21902
+  bfs level 5: new 755 total 22657
+  bfs level 6: new 209 total 22866
+  bfs level 7: new 191 total 23057
+  bfs level 8: new 152 total 23209
+  bfs level 9: new 114 total 23323
+  bfs level 10: new 78 total 23401
+  bfs level 11: new 43 total 23444
+  bfs level 12: new 22 total 23466
+  bfs level 13: new 21 total 23487
+  bfs level 14: new 16 total 23503
+  bfs level 15: new 13 total 23516
+  bfs level 16: new 8 total 23524
+  bfs level 17: new 6 total 23530
+  bfs level 18: new 3 total 23533
+  bfs level 19: new 3 total 23536
+  bfs level 20: new 2 total 23538
+  bfs level 21: new 1 total 23539
+  bfs level 22: new 1 total 23540
+  bfs level 23: new 0 total 23540
+states=23540  bfs_wall=0.45s
+gpu free=8.66 GiB total=94.97 GiB cap=4.00 GiB  need_base=0.001 GiB need_tab=0.001 GiB -> TABLE mode
+table built in 0.002s, missing successors=0
+  sweep 125  lo=0.447526529704 hi=0.447526529711 span=6.308e-12  gpu_ms/sweep=0.127 wall=0.0s
+VI converged after 125 sweeps: lo=0.447526529704 hi=0.447526529711  gpu_time/sweep=0.085 ms  vi_wall=0.01s
+CERT k=8 W=8 states=23540 S=2^30 R=480527951 K=7512531597  R/S=0.447526528500  trunc9=0.447526528  verify=PASS (missing_succ=0 noncanon=0 missing_start=0 bad_u=0) exact __int128 CPU verify wall=0.1s
+SUMMARY k=8 W=8 states=23540 mode=table sweeps=125 gpu_ms_per_sweep=0.085 vi_wall=0.0s bfs_wall=0.5s total_wall=1.0s vram_MiB=2 converged=1 lo=0.447526529704
