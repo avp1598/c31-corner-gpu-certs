@@ -1,0 +1,17 @@
+Loading index from /dev/shm/c31/k3w9.idx...
+SUCC table: 25249621998 entries (4.26 per state), 126.25 GB
+SUCC table built in 107.7s (missing successor entries: 0), rss=124.26 GB
+Loading checkpoint from /dev/shm/c31/k3w9.ckpt...
+GDAMP=0.1
+=== Phase 2 (fine VI, m=416) ===
+Refined after Phase 2: m=416, margin=1675557 units
+Pre-repair exact: R=749407346 S=2^30 rate=0.697939978 K=15736584533 dead=0 nostart=0
+=== Phase 3 (repair toward R=749407520, rate=0.697940140) ===
+  repair it  1: changed=42271537
+  repair it  2: changed=593438
+  repair it  3: changed=18625
+  repair it  4: changed=211
+  repair it  5: changed=145
+  repair it  8: changed=0
+Wrote certificate /dev/shm/c31/k3w9.kcert (38.65 GB) in 48.17s
+rc=0 wall=367.573012478 s peak_rss_kb=165657628

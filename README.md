@@ -83,7 +83,7 @@ S = 2^30 = 1073741824. Full data in `results/results.json`, sums in `results/SHA
 | 6 | 12 | certified | 570278095 | 0.531112863 | 37709109 | KCRNCRT1 | 0.528363 | 1d5fc381efcc3dd648c53028f5387955f61bf365f9cbb598618f3fc142c85e5c |
 | 7 | 12 | certified | 535436801 | 0.498664380 | 42523798 | KCRNCRT1 | 0.497491 | 06606c87599808ccdfed299da7d1a76c21a66b868ed5485bffd96071c9f4e7dd |
 | 4 | 16 | **certified** | 675550123 | **0.629155079** | 6259730197 | KCRNCRT1 | Frazier 0.625620068* (W=14) | 325b52e0845c5b30b3f9112aa98cca2314d078f5066a74d05d3c1ccfeb3c4c02 |
-| 3 | 18 | **pending** (checks running) | | | | | 0.695551819* | corner_kary_csr, SUCC=1, GDAMP=0.1 |
+| 3 | 18 | **certified** | 749407520 | **0.697940140** | 5927763683 | KCRNCRT1 | Frazier 0.695551819* (W=16) | d3038b039ddcae332b3fb6e8d8ca8bed760066200c6348653b39d55033cd4894 |
 
 Pending rows are in progress; nothing is claimed for them. The pipelines per row:
 k=4 W=14 `corner_kary_csr`; k=5 W=14 `corner_kary_gen/run14.sh` (corner-kary-gen4: SUCC=1, MAXIT=100);
@@ -124,3 +124,14 @@ Multithreaded Gauss–Seidel is not bit-deterministic, so R and the SHA-256 of a
 ### Not run
 
 k = 8..14 at W = 14 (about 2.5e9 states each) were not run to completion: the GPU was released.
+
+### k=3 W=18 run record
+
+Certificate `k3w9.kcert`, 38.65 GB, SHA-256 `d3038b039ddcae332b3fb6e8d8ca8bed760066200c6348653b39d55033cd4894`.
+R = 749,407,520 = 23418985/2^25, K = 15,736,584,533, 5,927,763,683 states. Independent verifier: PASS, 0 violations,
+all 64,570,082 start-state classes present (3446.5 s). Frazier's `corner_kary_checker`, built unmodified from a5133e6: `PASS k=3 w=9 (W=18) states=5927763683 S=1073741824 R=749407520 K=15736584533 gamma_3 >= 0.697940140` (3933.7 s).
+Logs: `results/logs/csr/k3w18_*`.
+
+Solver: `corner_kary_csr` with `SUCC=1 SUCC_MAX_GB=200 GDAMP=0.1 MAXIT2=200 BESTR_EVERY=10 CKPT_EVERY=20` from the start
+(about 158 GiB peak RSS). Stopped after fine sweep 100 (spread 9e-7, exact rate 0.697940034 at sweep 90), then
+restarted from the sweep-100 checkpoint with `MAXIT2=0` for repair and certificate write only.
