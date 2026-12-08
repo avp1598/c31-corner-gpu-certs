@@ -21,7 +21,7 @@ second-party verification, and so do ours.
 
 | Directory | What it does |
 |---|---|
-| `corner_kary_csr/` | Rust low-memory solver (Frazier-derived). Elias-Fano index, optional precomputed successor table (`SUCC=1`), checkpointing, damping (`GDAMP`, `FORCE_PHASE`, `MAXIT2`). Writes KCRNCRT1 certificates. Used for k=4 W=14 (and the pending k=4 W=16, k=3 W=18). |
+| `corner_kary_csr/` | Rust low-memory solver (Frazier-derived). Elias-Fano index, optional precomputed successor table (`SUCC=1`), checkpointing, damping (`GDAMP`, `FORCE_PHASE`, `MAXIT2`). Writes KCRNCRT1 certificates. Used for k=4 W=14, k=4 W=16 and k=3 W=18. |
 | `corner_kary_gen/` | Rust generator for k up to 16 (Frazier-derived), KCRNCRT1/KCRNCRT2 writer, `FORMAT.md`, drivers (`run14.sh`, `run_rung.sh`, `count14.sh`, `sweep.sh`, `sweep2.sh`), and `checker/`: patches to Frazier's C++ checker (alphabet up to 16; KCRNCRT2 with u64 ranks) plus the patched full source. |
 | `corner_kary_bridge/` | Rust bridge: BFS state index with a key dump, then a GPU value iteration (`gpu_corner`), then Rust re-entry with `INIT_U` (warm start from GPU potentials) to repair and write the certificate. `bridge.sh K WHALF` runs the full chain including both checkers; `w14_steps12.sh` runs only steps 1-2 for W=14. |
 | `gpu_corner/` | CUDA value iteration over the automaton (`gpu_corner.cu`), `build.py`, sweep scripts. |
@@ -82,15 +82,8 @@ S = 2^30 = 1073741824. Full data in `results/results.json`, sums in `results/SHA
 | 5 | 12 | certified (earlier, superseded) | 612790748 | 0.570705857 | 25824979 | KCRNCRT1 | 0.566171 | 22a97091b5e46996764b8a5153e63ffaeeef5628993a824b915339c4b3f8352f |
 | 6 | 12 | certified | 570278095 | 0.531112863 | 37709109 | KCRNCRT1 | 0.528363 | 1d5fc381efcc3dd648c53028f5387955f61bf365f9cbb598618f3fc142c85e5c |
 | 7 | 12 | certified | 535436801 | 0.498664380 | 42523798 | KCRNCRT1 | 0.497491 | 06606c87599808ccdfed299da7d1a76c21a66b868ed5485bffd96071c9f4e7dd |
-| 4 | 16 | **pending** | | | | | | pass 1 done; pass 2 (GDAMP=0.1 FORCE_PHASE=2 MAXIT2=200) and checks running; pre-repair R=675550095 |
-| 8 | 14 | **pending** | | | | | 0.471558 | bridge pipeline, VBITS=28 |
-| 3 | 18 | **pending** | | | | | 0.695551819* | corner_kary_csr, SUCC=1, GDAMP=0.1 |
-| 9 | 14 | **pending** | | | | | 0.449317 | bridge |
-| 10 | 14 | **pending** | | | | | 0.429937 | bridge |
-| 11 | 14 | **pending** | | | | | 0.412857 | bridge |
-| 12 | 14 | **pending** | | | | | 0.397570 | bridge |
-| 13 | 14 | **pending** | | | | | 0.383797 | bridge |
-| 14 | 14 | **pending** | | | | | 0.371281 | bridge |
+| 4 | 16 | **certified** | 675550123 | **0.629155079** | 6259730197 | KCRNCRT1 | Frazier 0.625620068* (W=14) | 325b52e0845c5b30b3f9112aa98cca2314d078f5066a74d05d3c1ccfeb3c4c02 |
+| 3 | 18 | **pending** (checks running) | | | | | 0.695551819* | corner_kary_csr, SUCC=1, GDAMP=0.1 |
 
 Pending rows are in progress; nothing is claimed for them. The pipelines per row:
 k=4 W=14 `corner_kary_csr`; k=5 W=14 `corner_kary_gen/run14.sh` (corner-kary-gen4: SUCC=1, MAXIT=100);
@@ -108,3 +101,26 @@ The multithreaded Gauss-Seidel solver is not bit-deterministic. A reproduction m
 different certificate and a different SHA-256, but should reach at least the stated R. Any
 certificate that passes both checkers is a valid proof of its stated bound; the SHA-256 values
 above identify the specific certificates we verified, not a canonical output.
+
+### k=4 W=16 run record
+
+Certificate `k4w8.kcert`, 43,818,306,067 bytes, SHA-256 `325b52e0845c5b30b3f9112aa98cca2314d078f5066a74d05d3c1ccfeb3c4c02`
+(coreutils `sha256sum` and the verifier's own SHA-256 agree). Checked by Frazier's `corner_kary_checker`
+built unmodified from commit a5133e6 (`PASS k=4 w=8 (W=16) states=6259730197 S=1073741824 R=675550123
+K=14590475789 gamma_4 >= 0.629155079`, 4292.6 s) and by `verifier/verify_corner_independent`
+(PASS, 0 violations, all 178,973,355 start-state classes present, 1591.9 s). Logs: `results/logs/csr/k4w16_*`.
+
+Solver history (`corner_kary_csr`, `SUCC=1`, about 208 GiB peak RSS): pass 1 with the undamped gain
+update oscillated (rate 0.625398 pre-repair); pass 2 resumed from the pass-1 checkpoint with
+`FORCE_PHASE=2 GDAMP=0.1 MAXIT2=200 BESTR_EVERY=10 CKPT_EVERY=20`, reaching an exact rate of
+0.629155 after 200 fine sweeps, then repair and certificate write. A single-pass reproduction:
+
+    SUCC=1 SUCC_MAX_GB=200 GDAMP=0.1 MAXIT2=200 INDEX=... CKPT=... CERT=... \
+        corner_kary_csr/target/release/corner-kary-csr 4 8 30 1e-8
+
+needs about 220 GB RAM, about 60 GB scratch for the index, checkpoint and certificate, and a few hours on 30 cores.
+Multithreaded Gauss–Seidel is not bit-deterministic, so R and the SHA-256 of a rerun can differ.
+
+### Not run
+
+k = 8..14 at W = 14 (about 2.5e9 states each) were not run to completion: the GPU was released.

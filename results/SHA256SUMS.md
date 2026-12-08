@@ -10,12 +10,5 @@ S = 2^30 = 1073741824; lower bound = R/S truncated to 9 decimals. `table` = valu
 | k5w12_earlier | 5 | 12 | certified (superseded) | 612790748 | 0.570705857 | 25824979 | KCRNCRT1 | 0.566171 | 22a97091b5e46996764b8a5153e63ffaeeef5628993a824b915339c4b3f8352f |
 | k6w12 | 6 | 12 | certified | 570278095 | 0.531112863 | 37709109 | KCRNCRT1 | 0.528363 | 1d5fc381efcc3dd648c53028f5387955f61bf365f9cbb598618f3fc142c85e5c |
 | k7w12 | 7 | 12 | certified | 535436801 | 0.498664380 | 42523798 | KCRNCRT1 | 0.497491 | 06606c87599808ccdfed299da7d1a76c21a66b868ed5485bffd96071c9f4e7dd |
-| k4w16 | 4 | 16 | pending |  |  |  |  | None |  |
-| k8w14 | 8 | 14 | pending |  |  |  |  | 0.471558 |  |
+| k4w16 | 4 | 16 | certified | 675550123 | 0.629155079 | 6259730197 | KCRNCRT1 | 0.625620068* | 325b52e0845c5b30b3f9112aa98cca2314d078f5066a74d05d3c1ccfeb3c4c02 |
 | k3w18 | 3 | 18 | pending |  |  |  |  | 0.695551819* |  |
-| k9w14 | 9 | 14 | pending |  |  |  |  | 0.449317 |  |
-| k10w14 | 10 | 14 | pending |  |  |  |  | 0.429937 |  |
-| k11w14 | 11 | 14 | pending |  |  |  |  | 0.412857 |  |
-| k12w14 | 12 | 14 | pending |  |  |  |  | 0.397570 |  |
-| k13w14 | 13 | 14 | pending |  |  |  |  | 0.383797 |  |
-| k14w14 | 14 | 14 | pending |  |  |  |  | 0.371281 |  |
