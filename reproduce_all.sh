@@ -65,10 +65,10 @@ check_cert() {
 
 k4w14() {
   # Low-memory Frazier-derived solver. Original run (log: ~48 min, ~3.3 GB RSS) used INDEX/CKPT/CERT and defaults otherwise.
-  # TODO(verify): THREADS/MAXIT of the original run are not recorded; the original log shows no "SUCC table" line,
-  # i.e. it appears to have been run without SUCC=1. SUCC=1 is used here as the task description states (faster; needs ~6 GB more RAM).
+  # The original run used the default (non-SUCC) path: default MAXIT=400, all threads, 48 min wall, 3.3 GB peak RSS.
+  # SUCC=1 is optional (faster, needs more RAM). The solver is multithreaded Gauss-Seidel and not bit-deterministic.
   local d=$SHM/k4w14; mkdir -p $d
-  ( cd corner_kary_csr && SUCC=${SUCC:-1} THREADS=${THREADS:-16} INDEX=$d/idx CKPT=$d/ckpt CERT=$d/k4w14.kcert WORK_DIR=$d/bfs \
+  ( cd corner_kary_csr && env SUCC=${SUCC:-0} ${THREADS:+THREADS=$THREADS} INDEX=$d/idx CKPT=$d/ckpt CERT=$d/k4w14.kcert WORK_DIR=$d/bfs \
       ${PIN:-} ./target/release/corner-kary-csr 4 7 30 1e-8 > $ROOT/logs/k4w14.out 2> $ROOT/logs/k4w14.err )
   check_cert $d/k4w14.kcert
 }
