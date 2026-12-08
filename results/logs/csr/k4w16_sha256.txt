@@ -1,0 +1,1 @@
+325b52e0845c5b30b3f9112aa98cca2314d078f5066a74d05d3c1ccfeb3c4c02  k4w8.kcert  (43818306067 bytes; coreutils sha256sum, matches verifier)

@@ -1,0 +1,71 @@
+Loading index from /dev/shm/c31/k4w8.idx...
+SUCC table: 35351229228 entries (5.65 per state), 176.76 GB
+SUCC table built in 251.8s (missing successor entries: 0), rss=171.79 GB
+Loading checkpoint from /dev/shm/c31/k4w8.ckpt...
+FORCE_PHASE=2: re-entering Phase 2 from checkpoint
+GDAMP=0.1
+=== Phase 2 (fine VI, m=361) ===
+  P2 it   1: r=[0.625197336, 0.636654754] span=1.15e-2 du=[-4694, 20864] u=[1682709, 15080393] (52.15s)
+  P2 it   2: r=[0.623902517, 0.636654016] span=1.28e-2 du=[-8391, 20054] u=[1683914, 15093547] (41.86s)
+  P2 it   3: r=[0.625325422, 0.635851162] span=1.05e-2 du=[-5800, 17680] u=[1688552, 15096252] (38.07s)
+  P2 it   4: r=[0.625062685, 0.635717380] span=1.07e-2 du=[-6980, 16788] u=[1689118, 15102303] (41.72s)
+  P2 it   5: r=[0.625375218, 0.635094686] span=9.72e-3 du=[-6774, 14908] u=[1691875, 15103325] (39.89s)
+  P2 it  10: r=[0.628882817, 0.630292894] span=1.41e-3 du=[12, 3158] u=[1697879, 15112759] (41.20s)
+  [exact] P2 it 10: R=675292736 rate=0.628915370 dead=0 nostart=0 (40.9s)
+  P2 it  20: r=[0.629050857, 0.629284145] span=2.33e-4 du=[-224, 297] u=[1701199, 15115723] (31.41s)
+  [exact] P2 it 20: R=675469146 rate=0.629079664 dead=0 nostart=0 (35.5s)
+  (checkpoint saved at P2 it 20)
+  P2 it  30: r=[0.629124654, 0.629186128] span=6.15e-5 du=[-61, 77] u=[1701640, 15116238] (31.81s)
+  [exact] P2 it 30: R=675524854 rate=0.629131546 dead=0 nostart=0 (33.9s)
+  P2 it  40: r=[0.629133560, 0.629162594] span=2.90e-5 du=[-47, 18] u=[1701663, 15116385] (30.10s)
+  [exact] P2 it 40: R=675545076 rate=0.629150379 dead=0 nostart=0 (33.4s)
+  (checkpoint saved at P2 it 40)
+  P2 it  50: r=[0.629154330, 0.629157719] span=3.39e-6 du=[-1, 6] u=[1701679, 15116435] (29.97s)
+  [exact] P2 it 50: R=675549343 rate=0.629154353 dead=0 nostart=0 (35.4s)
+  P2 it  60: r=[0.629154829, 0.629156233] span=1.40e-6 du=[-1, 2] u=[1701678, 15116442] (29.09s)
+  [exact] P2 it 60: R=675549859 rate=0.629154834 dead=0 nostart=0 (33.5s)
+  (checkpoint saved at P2 it 60)
+  P2 it  70: r=[0.629154970, 0.629155923] span=9.53e-7 du=[-1, 1] u=[1701678, 15116443] (28.58s)
+  [exact] P2 it 70: R=675550013 rate=0.629154977 dead=0 nostart=0 (32.9s)
+  P2 it  80: r=[0.629155054, 0.629155854] span=8.00e-7 du=[-1, 1] u=[1701678, 15116443] (29.50s)
+  [exact] P2 it 80: R=675549985 rate=0.629154951 dead=0 nostart=0 (33.2s)
+  (checkpoint saved at P2 it 80)
+  P2 it  90: r=[0.629155086, 0.629155790] span=7.04e-7 du=[-1, 1] u=[1701678, 15116443] (27.55s)
+  [exact] P2 it 90: R=675550130 rate=0.629155086 dead=0 nostart=0 (31.4s)
+  P2 it 100: r=[0.629155081, 0.629155774] span=6.93e-7 du=[-1, 1] u=[1701678, 15116443] (27.17s)
+  [exact] P2 it 100: R=675550076 rate=0.629155036 dead=0 nostart=0 (31.4s)
+  (checkpoint saved at P2 it 100)
+  P2 it 110: r=[0.629155110, 0.629155740] span=6.30e-7 du=[-1, 1] u=[1701678, 15116443] (26.15s)
+  [exact] P2 it 110: R=675550155 rate=0.629155110 dead=0 nostart=0 (30.8s)
+  P2 it 120: r=[0.629155051, 0.629155706] span=6.55e-7 du=[-1, 1] u=[1701678, 15116443] (26.25s)
+  [exact] P2 it 120: R=675550076 rate=0.629155036 dead=0 nostart=0 (30.9s)
+  (checkpoint saved at P2 it 120)
+  P2 it 130: r=[0.629155115, 0.629155711] span=5.97e-7 du=[-1, 1] u=[1701678, 15116443] (26.60s)
+  [exact] P2 it 130: R=675550076 rate=0.629155036 dead=0 nostart=0 (30.8s)
+  P2 it 140: r=[0.629155115, 0.629155711] span=5.96e-7 du=[-1, 1] u=[1701678, 15116443] (26.53s)
+  [exact] P2 it 140: R=675550118 rate=0.629155075 dead=0 nostart=0 (31.3s)
+  (checkpoint saved at P2 it 140)
+  P2 it 150: r=[0.629155129, 0.629155641] span=5.12e-7 du=[-1, 1] u=[1701678, 15116443] (26.23s)
+  [exact] P2 it 150: R=675550155 rate=0.629155110 dead=0 nostart=0 (30.7s)
+  P2 it 160: r=[0.629155193, 0.629155636] span=4.42e-7 du=[0, 0] u=[1701678, 15116443] (27.35s)
+  [exact] P2 it 160: R=675550245 rate=0.629155193 dead=0 nostart=0 (31.0s)
+  (checkpoint saved at P2 it 160)
+  P2 it 170: r=[0.629155193, 0.629155636] span=4.42e-7 du=[0, 0] u=[1701678, 15116443] (26.23s)
+  [exact] P2 it 170: R=675550245 rate=0.629155193 dead=0 nostart=0 (30.8s)
+  P2 it 180: r=[0.629155193, 0.629155636] span=4.42e-7 du=[0, 0] u=[1701678, 15116443] (26.42s)
+  [exact] P2 it 180: R=675550245 rate=0.629155193 dead=0 nostart=0 (30.5s)
+  (checkpoint saved at P2 it 180)
+  P2 it 190: r=[0.629155193, 0.629155636] span=4.42e-7 du=[0, 0] u=[1701678, 15116443] (26.60s)
+  [exact] P2 it 190: R=675550245 rate=0.629155193 dead=0 nostart=0 (30.7s)
+  P2 it 200: r=[0.629155193, 0.629155636] span=4.42e-7 du=[0, 0] u=[1701678, 15116443] (26.66s)
+  [exact] P2 it 200: R=675550245 rate=0.629155193 dead=0 nostart=0 (30.9s)
+  (checkpoint saved at P2 it 200)
+Refined after Phase 2: m=361, margin=1676853 units
+Pre-repair exact: R=675550095 S=2^30 rate=0.629155053 K=14590475789 dead=0 nostart=0
+=== Phase 3 (repair toward R=675550122, rate=0.629155078) ===
+  repair it  1: changed=10816827
+  repair it  2: changed=11994
+  repair it  3: changed=28
+  repair it  4: changed=0
+Wrote certificate /dev/shm/c31/k4w8.kcert (40.81 GB) in 53.22s
+rc=0 wall=6964.873466057 s peak_rss_kb=218384792
